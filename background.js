@@ -1,198 +1,146 @@
-const site = window.location.hostname
-const siteurl = window.location.href
-
-if (site.includes("yokatlas.yok.gov.tr") && siteurl.includes("lisans.php")) {
-    try {
-
-        var totaltyt
-        var totalayt
-        document.querySelector("#h1210a > a").click()
-        var headertext = document.querySelector("body > div.row > div:nth-child(1) > div.panel.panel-default > div:nth-child(1) > h2 > strong > big").innerText
-        var spacezone = document.querySelector("body > div.row > div:nth-child(1) > div.col-xs-12.col-md-12 > div.ekle108810305.pull-left")
-
-        function sonuc(tytvalue, aytvalue) {
-            const tytsonuc = document.createElement("div")
-            const aytsonuc = document.createElement("div")
-            tytsonuc.setAttribute("id", "tyt")
-            aytsonuc.setAttribute("id", "ayt")
-            tytsonuc.innerHTML = "TYT: " + tytvalue
-            aytsonuc.innerHTML = "AYT: " + aytvalue
-            document.querySelector("#icerik_1210a > table > thead > tr > th:nth-child(1)").append(tytsonuc)
-            document.querySelector("#icerik_1210a > table > thead > tr > th:nth-child(1)").append(aytsonuc)
-
-        }
-        // Akredite programı diye bir uyarı veriyor. bu onu kapatıyor
-        try {
-            document.querySelector("body > div.featherlight > div > span").click()
-        } catch (error) { }
-        var controlzone = document.querySelector("body > div.row > div:nth-child(1) > div.panel.panel-primary > div > h3").textContent
-        if (!headertext.includes("2019")) {
-
-
-            if ((controlzone.includes("SAY") || controlzone.includes("EA"))) {
-
-                setTimeout(function () {
-                    var x = document.querySelector("#icerik_1210a > table > tbody").innerText
-                    xarray = x.split('\t')
-                    totaltyt = parseFloat(xarray[5].replace(",", ".")) + parseFloat(xarray[7].replace(",", ".")) + parseFloat(xarray[9].replace(",", ".")) + parseFloat(xarray[11].replace(",", "."))
-                    totalayt = parseFloat(xarray[13].replace(",", ".")) + parseFloat(xarray[15].replace(",", ".")) + parseFloat(xarray[17].replace(",", ".")) + parseFloat(xarray[19].replace(",", "."))
-                    totaltyt = Number((totaltyt).toFixed(1))
-                    totalayt = Number((totalayt).toFixed(1))
-
-                    var totaltytstr = totaltyt.toString()
-                    var totalaytstr = totalayt.toString()
-
-                    sonuc(totaltytstr, totalaytstr)
-
-
-                }, 1200);
-
-
-            }
-
-            else if (controlzone.includes("SÖZ")) {
-                setTimeout(function () {
-
-
-                    var x = document.querySelector("#icerik_1210a > table > tbody").innerText
-                    xarray = x.split('\t')
-                    totaltyt = parseFloat(xarray[5].replace(",", ".")) + parseFloat(xarray[7].replace(",", ".")) + parseFloat(xarray[9].replace(",", ".")) + parseFloat(xarray[11].replace(",", "."))
-                    totalayt = parseFloat(xarray[13].replace(",", ".")) + parseFloat(xarray[15].replace(",", ".")) + parseFloat(xarray[17].replace(",", ".")) + parseFloat(xarray[19].replace(",", ".")) + parseFloat(xarray[21].replace(",", ".")) + parseFloat(xarray[23].replace(",", ".")) + parseFloat(xarray[25].replace(",", "."))
-                    totaltyt = Number((totaltyt).toFixed(1))
-                    totalayt = Number((totalayt).toFixed(1))
-
-                    var totaltytstr = totaltyt.toString()
-                    var totalaytstr = totalayt.toString()
-                    sonuc(totaltytstr, totalaytstr)
-                }, 1200);
-            }
-        }
-
-    } catch (error) { }
+// yokatlas SPA'ya geçti, lisans.php / onlisans.php / netler-tablo.php sayfaları artık yok
+// eski kod diger dizinde
+const DERS_ADLARI = {
+    tytTrkNet: "Türkçe",
+    tytSosNet: "Sosyal",
+    tytMatNet: "Matematik",
+    tytFenNet: "Fen",
+    aytMatNet: "Matematik",
+    aytFizNet: "Fizik",
+    aytKimNet: "Kimya",
+    aytBioNet: "Biyoloji",
+    aytTdeNet: "Edebiyat",
+    aytTrh1Net: "Tarih-1",
+    aytCog1Net: "Coğrafya-1",
+    aytTrh2Net: "Tarih-2",
+    aytCog2Net: "Coğrafya-2",
+    aytFelNet: "Felsefe",
+    aytDinNet: "Din",
+    ydtYdilNet: "Yabancı Dil"
 }
 
+const yuvarla = sayi => +(+sayi).toFixed(2)
 
-// BURASI TYT İÇİN
-if (site.includes("yokatlas.yok.gov.tr") && siteurl.includes("onlisans.php")) {
-    var totaltyt
-    var controlzonefortyt = document.querySelector("body > div.row > div:nth-child(1) > div.panel.panel-danger > div > h3").innerText
-    document.querySelector("#h3210a > a > h4").click()
-    function tytsonucfunc(tytvalue) {
-        const tytsonuc2 = document.createElement("div")
-        tytsonuc2.setAttribute("id", "tyt")
-        tytsonuc2.innerHTML = "TYT: " + tytvalue
-        document.querySelector("#icerik_3210a > table > thead > tr > th:nth-child(1)").append(tytsonuc2)
-    }
-    // Akredite programı diye bir uyarı veriyor. bu onu kapatıyor
-    try {
-        document.querySelector("body > div.featherlight > div > span").click()
-    } catch (error) { }
-
-    if (controlzonefortyt.includes("TYT")) {
-
-
-        setTimeout(function () {
-            var x = document.querySelector("#icerik_3210a > table > tbody").innerText
-            xarray = x.split('\t')
-            totaltyt = parseFloat(xarray[5].replace(",", ".")) + parseFloat(xarray[7].replace(",", ".")) + parseFloat(xarray[9].replace(",", ".")) + parseFloat(xarray[11].replace(",", "."))
-            totaltyt = Number((totaltyt).toFixed(1))
-
-            var totaltytstr = totaltyt.toString().substring(0, 5)
-
-            tytsonucfunc(totaltytstr)
-
-
-        }, 1200);
-    }
-
+function netGruplari(kayit) {
+    return ["tyt", "ayt", "ydt"]
+        .map(prefix => {
+            const dersler = Object.keys(kayit).filter(k => k.startsWith(prefix) && k.endsWith("Net"))
+            const toplam = dersler.reduce((t, k) => t + (+kayit[k] || 0), 0)
+            return { ad: prefix.toUpperCase(), dersler, toplam }
+        })
+        .filter(grup => grup.dersler.length > 0)
 }
 
-// BURASI NETLERİ GÖSTEREN TABLO İÇİN (AYT)
+function detayMetni(kayit, gruplar) {
+    const satirlar = []
+    for (const grup of gruplar) {
+        satirlar.push(`${grup.ad}: ${yuvarla(grup.toplam)}`)
+        for (const ders of grup.dersler) satirlar.push(`   ${DERS_ADLARI[ders] || ders}: ${yuvarla(kayit[ders])}`)
+    }
+    satirlar.push(`OBP: ${kayit.obp ?? "-"}`)
+    satirlar.push(`Katsayı: ${kayit.katsayi ?? "-"}`)
+    return satirlar.join("\n")
+}
 
-if (site.includes("yokatlas.yok.gov.tr") && siteurl.includes("netler-tablo.php")) {
-    // start butonu oluşturuyoruz
-    let bttn = document.createElement("button")
-    bttn.style["display"] = "block"
-    bttn.style["width"] = "50px"
-    bttn.style["height"] = "23px"
-    bttn.style["margin-left"] = "auto"
-    bttn.style["margin-right"] = "auto"
-    bttn.style["background-color"] = "#F2F3F5"
-    bttn.style["border-radius"] = "4px"
-    bttn.style["font-family"] = "Helvetica"
-    bttn.style["color"] = "#3c763d"
-    bttn.innerHTML = 'start'
-    document.querySelector("body > div.row > div.container > div > div").appendChild(bttn)
+let tooltip
 
+function tooltipGoster(e) {
+    if (!tooltip) {
+        tooltip = document.createElement("div")
+        tooltip.style.cssText = "position:fixed;z-index:99999;display:none;white-space:pre;pointer-events:none;" +
+            "background:#1f2937;color:#fff;font-size:12px;line-height:1.5;padding:8px 12px;border-radius:6px;" +
+            "box-shadow:0 4px 12px rgba(0,0,0,.25);font-family:inherit"
+        document.body.appendChild(tooltip)
+    }
+    tooltip.textContent = e.currentTarget.dataset.detay
+    tooltip.style.display = "block"
 
-    if (document.querySelector("#mydata > thead > tr:nth-child(1)").innerText.split("\t").length = 14 && (document.querySelector("body > div.row > div.row > div.row > div.container > div.panel.panel-info > div > h2").innerText.includes("SAY") || document.querySelector("body > div.row > div.row > div.row > div.container > div.panel.panel-info > div > h2").innerText.includes("EA"))) {
-        bttn.addEventListener("click", myMain)
-        function myMain() {
-            //sitede bir kere butona basınca netleri id si sum olan bir div e yazıyoruz. bunu (id=sum olan div) daha önce oluşturmadıysak çalışacak
-            if (document.getElementById("sum") == null && document.querySelector("#mydata > tbody > tr:nth-child(1) > td.control").style[0] == "display") {
-                // kaç kayit gösterildiği. mesela 101 - 150 arasındaki kayıtları gösteriyorsa 150 - 101 + 1 = 50. shwkayit = 50 olacak
-                let shwkayit = document.querySelector("#mydata_info").innerText.split(" ")
-                shwkayit = +shwkayit[4] - +shwkayit[2] + 1
-               
-                let listone = []
-                let tabloBody = document.querySelector("#mydata > tbody").innerText
-                tabloBody = tabloBody.split("\n")
+    const r = e.currentTarget.getBoundingClientRect()
+    const h = tooltip.offsetHeight
+    tooltip.style.left = Math.max(8, r.left + r.width / 2 - tooltip.offsetWidth / 2) + "px"
+    tooltip.style.top = (r.bottom + 6 + h > window.innerHeight ? r.top - 6 - h : r.bottom + 6) + "px"
+}
 
-                for (let elem of tabloBody) { listone.push(elem.split("\t")) }
+function tooltipGizle() {
+    if (tooltip) tooltip.style.display = "none"
+}
 
-                const netlistesi = []
-                let table = document.querySelectorAll("#mydata td")
+window.addEventListener("scroll", tooltipGizle, true)
 
-                for (let i = 0; i < shwkayit; i++) {
-                    let tyt = 0
-                    let ayt = 0
+async function netleriGoster() {
+    const table = document.querySelector("table.p-datatable-table")
+    if (!table) return
 
-                    // BURADA 0.05 ÇIKARMASININ SEBEBİ, ÖNCEDEN SİTEDE 0.3 VE 0.8 İLE BİTEN NETLER 0.05 FAZLA GÖSTERİLİYORDU. MESELA 36.25 OLAN NET 36.3 OLARAK GÖSTERİLİYORDU. BU YÜZDEN 0.05 ÇIKARDIM
-                    //TYT
-                    if ((listone[i][6].endsWith(",3") || listone[i][6].endsWith(",8"))) { tyt += +listone[i][6].replace(",", ".") - 0.05 }
-                    else { tyt += +listone[i][6].replace(",", ".") }
+    const basliklar = [...table.querySelectorAll("thead th")].map(th => th.innerText.trim())
+    const kodIndex = basliklar.indexOf("Program Kodu")
+    const programIndex = basliklar.indexOf("Program")
+    if (kodIndex === -1 || programIndex === -1) return
 
-                    if ((listone[i][7].endsWith(",3") || listone[i][7].endsWith(",8"))) { tyt += +listone[i][7].replace(",", ".") - 0.05 }
-                    else { tyt += +listone[i][7].replace(",", ".") }
+    const satirlar = [...table.querySelectorAll("tbody tr")]
+    const kodlar = satirlar
+        .map(tr => parseInt(tr.children[kodIndex]?.innerText.trim()))
+        .filter(Boolean)
+    if (kodlar.length === 0) return
 
-                    if ((listone[i][8].endsWith(",3") || listone[i][8].endsWith(",8"))) { tyt += +listone[i][8].replace(",", ".") - 0.05 }
-                    else { tyt += +listone[i][8].replace(",", ".") }
+    const res = await fetch("/api/netler/search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filters: { kilavuzKodu: kodlar }, page: 0, size: kodlar.length * 5 })
+    }).then(r => r.json())
 
-                    if ((listone[i][9].endsWith(",3") || listone[i][9].endsWith(",8"))) { tyt += +listone[i][9].replace(",", ".") - 0.05 }
-                    else { tyt += +listone[i][9].replace(",", ".") }
+    // API her program için birkaç yıl dönüyor, modal en yeni yılı gösteriyor
+    const enYeni = {}
+    for (const kayit of res.content || []) {
+        const mevcut = enYeni[kayit.kilavuzKodu]
+        if (!mevcut || kayit.yil > mevcut.yil) enYeni[kayit.kilavuzKodu] = kayit
+    }
 
-                    //AYT
-                    if ((listone[i][10].endsWith(",3") || listone[i][10].endsWith(",8"))) { ayt += +listone[i][10].replace(",", ".") - 0.05 }
-                    else { ayt += +listone[i][10].replace(",", ".") }
+    for (const tr of satirlar) {
+        const hucre = tr.children[programIndex]
+        if (!hucre) continue
+        hucre.querySelector(".yan-net")?.remove()
 
-                    if ((listone[i][11].endsWith(",3") || listone[i][11].endsWith(",8"))) { ayt += +listone[i][11].replace(",", ".") - 0.05 }
-                    else { ayt += +listone[i][11].replace(",", ".") }
-
-                    if ((listone[i][12].endsWith(",3") || listone[i][12].endsWith(",8"))) { ayt += +listone[i][12].replace(",", ".") - 0.05 }
-                    else { ayt += +listone[i][12].replace(",", ".") }
-
-                    if ((listone[i][13].endsWith(",3") || listone[i][13].endsWith(",8"))) { ayt += +listone[i][13].replace(",", ".") - 0.05 }
-                    else { ayt += +listone[i][13].replace(",", ".") }
-
-                    netlistesi.push(`TYT: ${tyt} - AYT: ${ayt}`)
-                }
-                for (let i = 0; i < table.length / 15; i++) {
-                    let x = document.createElement("div")
-                    x.setAttribute("id", "sum")
-                    x.innerHTML = netlistesi[i]
-                    x.style["font-size"] = "11px"
-                    table[i * 15 + 1].appendChild(x)
-                    if (typeof (x) === 'undefined') {
-                        console.log(x)
-
-                    }
-                }
-            }
-            else {
-                console.log("sum div already created")
-                alert("Tüm netler sayfada gözükmüyor ise, solda + butonu var ise kod çalışmaz.\nTüm netler sayfada gözükmeli ya da netler zaten gösterildi, sayfayı yenileyin.")
-            }
+        const kayit = enYeni[parseInt(tr.children[kodIndex].innerText.trim())]
+        const div = document.createElement("div")
+        div.className = "yan-net"
+        div.style.cssText = "margin-top:4px;font-size:12px;font-weight:600;color:#2e7d32"
+        if (kayit) {
+            const gruplar = netGruplari(kayit)
+            div.textContent = gruplar.map(g => `${g.ad}: ${yuvarla(g.toplam)}`).join(" - ") + ` (${kayit.yil})`
+            div.dataset.detay = detayMetni(kayit, gruplar)
+            div.style.cursor = "help"
+            div.addEventListener("mouseenter", tooltipGoster)
+            div.addEventListener("mouseleave", tooltipGizle)
+        } else {
+            div.textContent = "Net verisi yok"
         }
+        hucre.appendChild(div)
     }
 }
+
+function butonEkle() {
+    if (document.getElementById("yan-net-btn")) return
+    const kolonlarBtn = [...document.querySelectorAll("button")].find(b => b.innerText.trim() === "Kolonlar")
+    if (!kolonlarBtn) return
+
+    const bttn = document.createElement("button")
+    bttn.id = "yan-net-btn"
+    bttn.type = "button"
+    bttn.className = kolonlarBtn.className
+    bttn.style.marginLeft = "8px"
+    bttn.style.backgroundColor = "#2e7d32"
+    bttn.style.borderColor = "#2e7d32"
+    bttn.textContent = "Netleri Göster"
+    bttn.addEventListener("click", async () => {
+        bttn.disabled = true
+        try { await netleriGoster() }
+        catch (error) { console.log("yök atlas net toplama:", error) }
+        bttn.disabled = false
+    })
+    kolonlarBtn.after(bttn)
+}
+
+// SPA, butonun bağlı olduğu toolbar sonradan render ediliyor ve yeniden çizilebiliyor
+new MutationObserver(butonEkle).observe(document.body, { childList: true, subtree: true })
+butonEkle()
 
